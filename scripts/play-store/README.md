@@ -44,7 +44,7 @@ Save raw device screenshots under `project-resources/screenshots/v<X.Y.Z>-<devic
 | `phone_preview` | Full-screen Device Preview showing crisp e-ink display content | Phone Hero (Slide 2 layer) |
 | `phone_battery_chart` | Device Details screen with voltage, RSSI & Battery History chart | Phone Slide 3, Feature Graphic |
 | `phone_blog_posts` | Content Hub (Blog Posts or Announcements with rich cards) | Phone Slide 4 |
-| `phone_device_catalog` | Device Catalog with brand logos & filter chips (or Diagnostics / Widget) | Phone Slide 5 |
+| `phone_recipes_catalog` | Recipes Catalog showing popular plugins & bookmarks to install | Phone Slide 5 |
 | `phone_settings` | Settings showing Security/Biometric Lock, Battery History & Alerts | Phone Slide 6 |
 
 ---

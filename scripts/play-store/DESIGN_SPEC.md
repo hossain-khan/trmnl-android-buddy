@@ -10,7 +10,7 @@ The Play Store visual system directly mirrors the official **[trmnl.com](https:/
 
 - **Tactile e-Paper Aesthetic:** Warm paper surfaces, subtle SVG paper grain, crisp dark ink, and calm visual hierarchy — immediately distinguishable from generic backlit SaaS apps.
 - **High Contrast Against Google Play's White Canvas:** Every slide sits on a rich, deliberate ground color (warm dark espresso/charcoal, warm paper, sage, sand, clay) so cards pop cleanly in Play Store's horizontal carousel.
-- **Payoff First, Depth Second:** Lead with the device dashboard and live e-ink display preview in a seamless 2-slide panoramic hero, then walk through battery health charts, TRMNL news & blog hub, device catalog, and privacy/customization controls.
+- **Payoff First, Depth Second:** Lead with the device dashboard and live e-ink display preview in a seamless 2-slide panoramic hero, then walk through battery health charts, TRMNL news & blog hub, recipes catalog, and privacy/customization controls.
 - **Clean Device Framing:** Raw Android camera punch-holes, status bar icons, and gesture navigation bars are cropped out automatically before compositing into minimal matte-charcoal phone bezels.
 
 ---
@@ -33,7 +33,7 @@ The Play Store visual system directly mirrors the official **[trmnl.com](https:/
 | `--ink` | `#22201E` | Primary display ink on light/section grounds |
 | `--ink-2` | `rgba(34, 32, 30, 0.74)` | Secondary subtitle ink on light/section grounds |
 | `--sec-sage` | `#B8B7A2` | Official TRMNL section ground — Content Hub slide |
-| `--sec-sand` | `#D9C3A0` | Official TRMNL section ground — Device Catalog slide |
+| `--sec-sand` | `#D9C3A0` | Official TRMNL section ground — Recipes Catalog slide |
 | `--sec-clay` | `#CCA28F` | Official TRMNL section ground — Privacy & Settings slide |
 | `--sec-lavender` | `#CDC6DD` | Optional TRMNL section ground (available for future slides, e.g. Diagnostics / Widget) |
 | `--sec-rose` | `#D4B5A8` | Optional TRMNL section ground (available for future slides, e.g. Creator Analytics) |
@@ -72,7 +72,7 @@ All grounds include a subtle 4%–5.5% opacity SVG fractal-noise paper grain ove
 | **1–2** *(Panoramic)* | `01_hero_left.png` + `02_hero_right.png` | Dark `#27231F` | `TRMNL BUDDY` / `LIVE PREVIEW` | *"Your TRMNL displays, right in your pocket."* / *"Check every screen at a glance."* | `phone_dashboard` + `phone_preview` (angled portrait phones spanning the center seam) |
 | **3** | `03_battery_health.png` | Paper `#F2EFE9` | `BATTERY HEALTH` | *"Track battery life over time."* | `phone_battery_chart` |
 | **4** | `04_content_hub.png` | Sage `#B8B7A2` | `CONTENT HUB` | *"Stay updated with TRMNL news."* | `phone_blog_posts` |
-| **5** | `05_device_catalog.png` | Sand `#D9C3A0` | `DEVICE CATALOG` | *"Explore supported e-ink hardware."* | `phone_device_catalog` |
+| **5** | `05_recipes_catalog.png` | Sand `#D9C3A0` | `RECIPES CATALOG` | *"Discover recipes for your display."* | `phone_recipes_catalog` |
 | **6** | `06_privacy_settings.png` | Clay `#CCA28F` | `PRIVACY & CONTROL` | *"Built for privacy & customization."* | `phone_settings` |
 
 ### 4.2 Feature Graphic (`1024 × 500`)
@@ -92,7 +92,7 @@ When capturing fresh screenshots for a new version (e.g., `v2.21.0`), save them 
 2. `phone_preview` — Full-screen Device Preview showing crisp e-ink screen content
 3. `phone_battery_chart` — Device Details screen showing voltage, RSSI, and Battery History chart
 4. `phone_blog_posts` — Content Hub (Blog Posts or Announcements tab with rich cards)
-5. `phone_device_catalog` — Device Catalog showing brand logos & filter chips (or Device Diagnostics / Glance Widget on newer releases)
+5. `phone_recipes_catalog` — Recipes Catalog showing popular community plugins & bookmarks to install on your device
 6. `phone_settings` — Settings screen showing Privacy / Biometric Lock, Battery History, and Low Battery Alerts (avoid scrolling to debug-only Development Tools)
 
 ### 5.2 Automatic System-Chrome Cropping

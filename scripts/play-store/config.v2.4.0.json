@@ -11,7 +11,7 @@
     "phone_preview": "project-resources/screenshots/v2.4.0-pixel-6pro/Screenshot_20251104_214348.png",
     "phone_battery_chart": "project-resources/screenshots/v2.4.0-pixel-6pro/Screenshot_20251104_214409.png",
     "phone_blog_posts": "project-resources/screenshots/v2.4.0-pixel-6pro/Screenshot_20251104_214113.png",
-    "phone_device_catalog": "project-resources/screenshots/v2.4.0-pixel-6pro/Screenshot_20251104_214154.png",
+    "phone_recipes_catalog": "project-resources/screenshots/v2.4.0-pixel-6pro/Screenshot_20251104_214246.png",
     "phone_settings": "project-resources/screenshots/v2.4.0-pixel-6pro/Screenshot_20251104_214134.png"
   },
   "phone_hero": {
@@ -44,12 +44,12 @@
       "slot": "phone_blog_posts"
     },
     {
-      "filename": "05_device_catalog.png",
+      "filename": "05_recipes_catalog.png",
       "theme": "sand",
-      "eyebrow": "DEVICE CATALOG",
-      "headline": "Explore supported e-ink hardware.",
-      "subtitle": "Compare specs across TRMNL, Kindle, Kobo, Seeed & BYOD displays.",
-      "slot": "phone_device_catalog"
+      "eyebrow": "RECIPES CATALOG",
+      "headline": "Discover recipes for your display.",
+      "subtitle": "Browse popular plugins, search the catalog & bookmark favorites to install.",
+      "slot": "phone_recipes_catalog"
     },
     {
       "filename": "06_privacy_settings.png",
