@@ -26,6 +26,19 @@ Monitor TRMNL displays, track battery, get news & blog updates - all in one app
 
 > ⚠️ **Note:** TRMNL Buddy currently *requires* TRMNL API keys. At least one device in your TRMNL account must have a developer edition or BYOD license to enable User API Keys.
 
+**🪟 HOME SCREEN WIDGET**
+• Resizable Jetpack Glance widget displaying your TRMNL e-ink screen on your launcher
+• Automatic periodic refresh plus one-tap manual refresh
+
+**🧩 RECIPES CATALOG & CREATOR ANALYTICS**
+• Browse, search, and bookmark popular TRMNL community recipes
+• Creator Recipes Analytics with 90-day install growth charts, failing install alerts, and uninstall feedback
+
+**🩺 DEVICE DIAGNOSTICS & CATALOG**
+• Check-in forecast showing next expected wake-up time and upcoming steps
+• Timeline health view (On Time, Overdue, Asleep) and filterable device logs
+• Device Catalog comparing hardware specs across TRMNL, Kindle, Kobo, Seeed, Waveshare & BYOD displays
+
 **📰 STAY INFORMED**
 • Unified content feed with announcements and blog posts
 • Auto-rotating carousel showing latest updates
@@ -129,6 +142,15 @@ TRMNL Android Buddy is the essential companion app for managing your TRMNL e-ink
 
 ⚠️ Note: TRMNL Buddy currently *requires* TRMNL API keys. At least one device in your TRMNL account must have a developer edition or BYOD license to enable User API Keys.
 
+🪟 HOME SCREEN WIDGET & RECIPES
+• Resizable Glance widget displaying your TRMNL screen on your launcher
+• Browse, search, and bookmark TRMNL community recipes
+• Creator Recipes Analytics with install growth charts & uninstall feedback
+
+🩺 DEVICE DIAGNOSTICS
+• Check-in forecast, timeline health status & filterable device logs
+• Explore supported e-ink hardware in the Device Catalog
+
 📰 STAY INFORMED
 • Unified content feed with announcements and blog posts
 • Auto-rotating carousel showing latest updates
@@ -193,16 +215,13 @@ Perfect for TRMNL device owners who want to keep their e-ink displays running sm
 
 *Maximum 500 characters for latest version*
 
-**Version 2.0.0 - Major Feature Release**
+**Version 2.21.0**
 
-� NEW: Combined content feed with TRMNL announcements & blog posts
-🎯 Smart carousel: only shows unread content for cleaner UX
-📱 Content Hub with category filtering & favorites
-🔋 Optimized background sync: every 2 days with smart constraints
-✨ Multi-image blog post carousel with auto-rotation
-🎨 Material Design 3 polish with haptic feedback & smooth animations
-🐛 Bug fixes: Chrome Custom Tabs, filters, favorites persistence
-📊 Updated to Android 9 (Pie) minimum
+• Creator Analytics: 90-day install growth charts, failing plugin installs & 30-day uninstall feedback
+• Device Diagnostics: Check-in forecast, timeline health status & syntax-highlighted JSON logs
+• Device Catalog: Added Waveshare, Joan & Inkplate brand logos, filters & catalog statistics sheet
+• Home Screen Widget: Improved Glance layout responsiveness, memory safety & larger refresh tap target
+• Capability-scoped `trmnl_` API key guidance & edge-to-edge UI polish
 
 ---
 

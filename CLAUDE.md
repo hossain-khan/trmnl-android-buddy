@@ -8,12 +8,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Tech Stack
 
-- **Language**: Kotlin 2.2.20
-- **Architecture**: [Circuit](https://github.com/slackhq/circuit) - Compose-driven unidirectional data flow
-- **Dependency Injection**: [Metro](https://zacsweers.github.io/metro/) with KSP code generation
+- **Language**: Kotlin 2.4.21
+- **Architecture**: [Circuit](https://github.com/slackhq/circuit) - Compose-driven unidirectional data flow (with Metro built-in Circuit codegen)
+- **Dependency Injection**: [Metro](https://zacsweers.github.io/metro/) (`enableCircuitCodegen`, `@BindingContainer`, `@AssistedInject`)
 - **UI**: Jetpack Compose with Material Design 3 / Material You (dynamic color)
-- **Networking**: Retrofit 3.0.0 + OkHttp 5.1.0 + kotlinx.serialization + [EitherNet](https://github.com/slackhq/EitherNet) 2.0.0
-- **Build**: Gradle 9.1.0 with Kotlin DSL, Version Catalog (`gradle/libs.versions.toml`)
+- **Networking**: Retrofit 3.0.0 + OkHttp 5.5.1 + kotlinx.serialization + [EitherNet](https://github.com/slackhq/EitherNet) 2.0.0
+- **Build**: Gradle 9.6.0 with Kotlin DSL, AGP 9.5.1, Version Catalog (`gradle/libs.versions.toml`)
 - **Code Quality**: Kotlinter (ktlint wrapper)
 - **Testing**: JUnit, AssertK, MockWebServer, Circuit Test, Turbine, Robolectric
 
@@ -23,7 +23,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 trmnl-android-buddy/
 ├── app/              # Main Android application with UI screens, data layer, DI setup
 ├── api/              # TRMNL API client (Retrofit service, repositories, models)
-└── content/          # RSS content feed integration module
+├── content/          # RSS content feed integration module
+└── calendar-sync/    # Android Calendar Provider sync module
 ```
 
 ## Common Commands
@@ -200,7 +201,7 @@ assertEquals(3, list.size)
 ## TRMNL API Integration
 
 ### Authentication
-- **Account API**: `Authorization: Bearer user_xxxxxx` (user account token)
+- **Account API**: `Authorization: Bearer trmnl_xxxxxx` (capability-scoped user API key; legacy `user_` tokens still supported with limited scope)
 - **Device API**: `Access-Token: abc-123` (device-specific token)
 
 ### Base URL
@@ -281,11 +282,13 @@ See `api/src/main/java/ink/trmnl/android/buddy/api/TrmnlApiService.kt` for full 
 ## Dependencies
 
 All versions in `gradle/libs.versions.toml`. Major dependencies:
-- Kotlin: 2.2.20
-- Circuit: 0.30.0
-- Metro: 0.6.8
-- Compose BOM: 2025.09.01
+- AGP: 9.5.1
+- Kotlin: 2.4.21
+- Circuit: 0.39.0
+- Metro: 1.6.0
+- Compose BOM: 2026.09.00
 - Retrofit: 3.0.0
+- OkHttp: 5.5.1
 - EitherNet: 2.0.0
 - AssertK: 0.28.1
 
