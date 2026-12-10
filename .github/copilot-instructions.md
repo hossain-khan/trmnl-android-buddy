@@ -24,13 +24,13 @@
 ```
 trmnl-android-buddy/
 ├── app/                          # Main Android application module
-│   └── src/main/java/app/example/
-│       ├── CircuitApp.kt         # Application entry point
-│       ├── MainActivity.kt       # Single activity
-│       ├── circuit/              # Circuit screens and presenters
-│       ├── data/                 # Repositories and data sources
-│       ├── di/                   # Metro dependency injection
-│       └── ui/theme/             # Compose theme configuration
+│   └── src/main/java/ink/trmnl/android/buddy/
+│       ├── TrmnlBuddyApplication.kt  # Application entry point
+│       ├── MainActivity.kt           # Single activity
+│       ├── ui/                       # Circuit screens, presenters & theme
+│       ├── data/                     # Repositories and data sources
+│       ├── di/                       # Metro dependency injection
+│       └── widget/                   # Jetpack Glance home screen widget
 ├── api/                          # TRMNL API integration module
 │   └── src/
 │       ├── main/java/ink/trmnl/android/buddy/api/
@@ -423,7 +423,7 @@ All dependency versions are centralized in `gradle/libs.versions.toml`:
   - AGP: 9.5.1
   - Kotlin: 2.4.21
   - Circuit: 0.39.0
-  - Metro: 1.5.2
+  - Metro: 1.6.0
   - Compose BOM: 2026.09.00
   - Retrofit: 3.0.0
   - OkHttp: 5.5.1

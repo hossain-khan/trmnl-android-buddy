@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **GitHub README 3:1 Banner** (`project-resources/gh-banner/readme-banner.png`): Added reproducible `1800×600` (3:1) README hero banner generation to `scripts/play-store/generate_listing_assets.py` aligned with the `trmnl.com` visual design system and embedded it in `README.md`.
 
 ### Changed
+- Synced `CLAUDE.md`, `AGENTS.md` (`.github/copilot-instructions.md`), `README.md`, and `docs/GOOGLE_PLAY_LISTING.md` with `v2.21.0` features and current dependency versions (`Metro 1.6.0`, `Kotlin 2.4.21`, `Circuit 0.39.0`, `AGP 9.5.1`).
 - Replaced fully qualified class names with explicit `import` statements across `api`, `app`, and `content` modules and formatted Kotlin sources with Kotlinter.
 - Updated Gradle dependencies: Metro (`1.6.0`), KSP (`2.3.14`), Lifecycle Runtime KTX (`2.11.1`), Robolectric (`4.18.1`), and AndroidX Biometric (`1.4.0-rc01`).
 - Updated `TrmnlDeviceWidget` to follow Glance canonical layout guidelines: set `SizeMode.Exact` with `LocalSize`-responsive padding, moved widget provider dimensions to `dimens.xml`, applied theme-aware `ColorFilter.tint` to widget icons, enlarged the refresh tap target, and added Glance `@Preview` composables with `glance-preview` / `glance-appwidget-preview` dependencies.

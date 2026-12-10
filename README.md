@@ -13,15 +13,16 @@ Your companion app to monitor and manage your TRMNL e-ink displays on the go.
 ## ✨ Features
 
 - 📊 **Device Monitoring** - View all your TRMNL devices with real-time battery level and WiFi signal strength
-- 🔋 **Battery Health Tracking** - Automatic weekly battery data collection with historical charts and trajectory visualization
-- 📱 **Device Details** - Comprehensive information including voltage readings, signal strength, and device identifiers
-- 🖼️ **Device Preview** - View current screen content for devices with configured device tokens
+- 🔋 **Battery Health Tracking** - Automatic weekly battery data collection with interactive historical charts and low-battery alerts
+- 🩺 **Device Diagnostics** - Check-in forecast, timeline health status, and filterable device logs with JSON inspection
+- 🖼️ **Device Preview** - View current screen content, load next screens, and navigate display history for devices with configured tokens
 - 🪟 **Home Screen Widget** - Resizable Glance widget that displays your TRMNL e-ink screen directly on your launcher, with auto-refresh and manual refresh support
+- 🧩 **Recipes Catalog & Bookmarks** - Browse popular community plugins, search recipes, and bookmark favorites to install on your devices
+- 📈 **Creator Recipes Analytics** - Track 90-day install growth, failing plugin installs, and 30-day uninstall feedback for your published recipes
+- 📱 **Device Catalog** - Explore supported e-ink hardware specs across TRMNL, Kindle, Kobo, Seeed, Inkplate, Joan, and Waveshare
 - 📰 **Content Feed** - Stay updated with announcements and blog posts from TRMNL
 - 🎨 **Material You Design** - Dynamic theming support (Android 12+) with automatic dark mode
-- 🔐 **Privacy-First** - Obfuscated sensitive information, lock dashboard with biometric authentication 
-- ⚙️ **Customization** - Settings screen with battery tracking toggle and account management
-- 📈 **Battery Insights** - Interactive line charts showing battery drain patterns over time
+- 🔐 **Privacy-First** - Obfuscated sensitive information, biometric dashboard lock, and granular notification/tracking controls
 
 <a href="https://play.google.com/store/apps/details?id=ink.trmnl.android.buddy&pcampaignid=web_share" target="_blank"><img src="project-resources/google-play/GetItOnGooglePlay_Badge_Web_color_English.png" height="45"></a>
 
