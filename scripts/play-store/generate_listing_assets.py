@@ -700,6 +700,181 @@ def build_feature_graphic_html(
 """
 
 
+def build_readme_banner_html(
+    banner_cfg: dict[str, Any],
+    icon_uri: str,
+    slot_uris: list[str],
+) -> str:
+    width = int(banner_cfg.get("width", 1800))
+    height = int(banner_cfg.get("height", 600))
+    theme = THEMES[banner_cfg.get("theme", "dark")]
+    css = base_css(theme, width, height)
+    pills_html = "".join(
+        f'<span class="rb-pill">{html.escape(p)}</span>'
+        for p in banner_cfg.get("pills", [])
+    )
+    phone_classes = ["rb-phone-1", "rb-phone-2", "rb-phone-3"]
+    phones_html = "".join(
+        f"""
+        <div class="rb-phone {phone_classes[idx]}">
+          <div class="rb-phone-screen">
+            <img src="{uri}" alt="TRMNL Buddy screen {idx + 1}" />
+          </div>
+        </div>
+        """
+        for idx, uri in enumerate(slot_uris[:3])
+    )
+    return f"""<!doctype html>
+<html>
+<head><meta charset="utf-8"><style>
+{css}
+.canvas {{
+  position: relative;
+  width: {width}px;
+  height: {height}px;
+  z-index: 2;
+  overflow: hidden;
+}}
+.rb-grid {{
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(239, 235, 228, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(239, 235, 228, 0.038) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(circle at 68% 50%, black 28%, transparent 82%);
+  pointer-events: none;
+}}
+.rb-glow {{
+  position: absolute;
+  left: 880px;
+  top: -120px;
+  width: 820px;
+  height: 820px;
+  background: radial-gradient(circle, rgba(248, 101, 75, 0.20) 0%, rgba(217, 195, 160, 0.07) 44%, transparent 72%);
+  pointer-events: none;
+  z-index: 1;
+}}
+.rb-left {{
+  position: absolute;
+  left: 80px;
+  top: 76px;
+  width: 760px;
+  z-index: 5;
+}}
+.rb-brand {{
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}}
+.rb-icon {{
+  width: 78px;
+  height: 78px;
+  border-radius: 18px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+}}
+.eyebrow {{
+  font-size: 16px;
+  padding: 8px 18px;
+  gap: 8px;
+}}
+.eyebrow-dot {{
+  width: 7px;
+  height: 7px;
+}}
+.rb-title {{
+  font-size: 82px;
+  font-weight: 460;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  color: {theme['ink']};
+  margin-bottom: 18px;
+}}
+.rb-subtitle {{
+  font-size: 27px;
+  font-weight: 360;
+  line-height: 1.38;
+  color: {theme['ink_sub']};
+  max-width: 710px;
+  margin-bottom: 34px;
+}}
+.rb-pills {{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}}
+.rb-pill {{
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: rgba(239, 235, 228, 0.08);
+  border: 1px solid rgba(239, 235, 228, 0.18);
+  color: #EFEBE4;
+  font-size: 16px;
+  font-weight: 520;
+  letter-spacing: 0.06em;
+}}
+.rb-phone {{
+  position: absolute;
+  padding: 11px;
+  border-radius: 34px;
+  background: linear-gradient(150deg, #312C27 0%, #191715 100%);
+  border: 1.5px solid rgba(239, 235, 228, 0.19);
+  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.60);
+}}
+.rb-phone-1 {{
+  left: 912px;
+  top: 42px;
+  width: 316px;
+  transform: rotate(-5deg);
+  z-index: 4;
+}}
+.rb-phone-2 {{
+  left: 1192px;
+  top: 86px;
+  width: 298px;
+  transform: rotate(2deg);
+  z-index: 3;
+}}
+.rb-phone-3 {{
+  left: 1456px;
+  top: 48px;
+  width: 296px;
+  transform: rotate(6.5deg);
+  z-index: 2;
+}}
+.rb-phone-screen {{
+  background: #FFFFFF;
+  border-radius: 24px;
+  overflow: hidden;
+}}
+.rb-phone-screen img {{
+  display: block;
+  width: 100%;
+  height: auto;
+}}
+</style></head>
+<body>
+  <div class="grain"></div>
+  <div class="canvas">
+    <div class="rb-grid"></div>
+    <div class="rb-glow"></div>
+    <div class="rb-left">
+      <div class="rb-brand">
+        <img class="rb-icon" src="{icon_uri}" alt="TRMNL Buddy icon" />
+        <div class="eyebrow"><span class="eyebrow-dot"></span>{html.escape(banner_cfg['eyebrow'])}</div>
+      </div>
+      <h1 class="rb-title">{html.escape(banner_cfg['title'])}</h1>
+      <p class="rb-subtitle">{html.escape(banner_cfg['subtitle'])}</p>
+      <div class="rb-pills">{pills_html}</div>
+    </div>
+    {phones_html}
+  </div>
+</body>
+</html>
+"""
+
+
 def build_preview_grid(
     phone_files: list[Path],
     feature_graphic: Path,
@@ -835,6 +1010,17 @@ def main() -> None:
         preview_png = out_dir / "preview-grid.png"
         build_preview_grid(phone_files, fg_png, preview_png)
         print(f"  ✓ {preview_png.relative_to(REPO_ROOT)}")
+
+        # 5. Optional GitHub README 3:1 Banner
+        if "readme_banner" in cfg:
+            rb_cfg = cfg["readme_banner"]
+            rb_w = int(rb_cfg.get("width", 1800))
+            rb_h = int(rb_cfg.get("height", 600))
+            rb_uris = [get_screenshot_uri(s, "phone") for s in rb_cfg["slots"]]
+            rb_html = build_readme_banner_html(rb_cfg, icon_uri, rb_uris)
+            rb_png = resolve_path(rb_cfg["output_path"])
+            render_html_to_png(chrome_bin, rb_html, rb_w, rb_h, rb_png, tmp_dir)
+            print(f"  ✓ {rb_png.relative_to(REPO_ROOT)}")
 
     print("\nDone! Inspect preview-grid.png to review all assets.")
 

@@ -67,5 +67,15 @@
     "pills": ["DEVICES", "BATTERY", "WIDGET"],
     "primary_slot": "phone_dashboard",
     "secondary_slot": "phone_battery_chart"
+  },
+  "readme_banner": {
+    "output_path": "project-resources/gh-banner/readme-banner.png",
+    "width": 1800,
+    "height": 600,
+    "eyebrow": "ANDROID COMPANION FOR TRMNL",
+    "title": "TRMNL Buddy",
+    "subtitle": "Monitor e-ink displays, track battery health, preview screens & discover recipes on the go.",
+    "pills": ["DEVICES", "BATTERY", "WIDGET", "RECIPES", "MATERIAL YOU"],
+    "slots": ["phone_dashboard", "phone_battery_chart", "phone_recipes_catalog"]
   }
 }
