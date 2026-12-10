@@ -707,8 +707,36 @@ def build_readme_banner_html(
 ) -> str:
     width = int(banner_cfg.get("width", 1800))
     height = int(banner_cfg.get("height", 600))
-    theme = THEMES[banner_cfg.get("theme", "dark")]
+    theme_name = banner_cfg.get("theme", "dark")
+    theme = THEMES[theme_name]
+    is_dark = theme_name == "dark"
     css = base_css(theme, width, height)
+
+    grid_line = "rgba(239, 235, 228, 0.038)" if is_dark else "rgba(34, 32, 30, 0.045)"
+    glow_bg = (
+        "radial-gradient(circle, rgba(248, 101, 75, 0.20) 0%, rgba(217, 195, 160, 0.07) 44%, transparent 72%)"
+        if is_dark
+        else "radial-gradient(circle, rgba(248, 101, 75, 0.14) 0%, rgba(217, 195, 160, 0.18) 44%, transparent 72%)"
+    )
+    pill_bg = "rgba(239, 235, 228, 0.08)" if is_dark else "rgba(34, 32, 30, 0.06)"
+    pill_border = "rgba(239, 235, 228, 0.18)" if is_dark else "rgba(34, 32, 30, 0.16)"
+    pill_ink = "#EFEBE4" if is_dark else "#22201E"
+    icon_shadow = (
+        "0 10px 26px rgba(0, 0, 0, 0.38)"
+        if is_dark
+        else "0 10px 24px rgba(34, 32, 30, 0.20)"
+    )
+    phone_shadow = (
+        "0 32px 72px rgba(0, 0, 0, 0.60)"
+        if is_dark
+        else "0 28px 64px rgba(34, 32, 30, 0.26), 0 8px 20px rgba(34, 32, 30, 0.14)"
+    )
+    canvas_border = (
+        "inset 0 0 0 1px rgba(239, 235, 228, 0.08)"
+        if is_dark
+        else "inset 0 0 0 1px rgba(34, 32, 30, 0.08)"
+    )
+
     pills_html = "".join(
         f'<span class="rb-pill">{html.escape(p)}</span>'
         for p in banner_cfg.get("pills", [])
@@ -734,13 +762,14 @@ def build_readme_banner_html(
   height: {height}px;
   z-index: 2;
   overflow: hidden;
+  box-shadow: {canvas_border};
 }}
 .rb-grid {{
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(to right, rgba(239, 235, 228, 0.038) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(239, 235, 228, 0.038) 1px, transparent 1px);
+    linear-gradient(to right, {grid_line} 1px, transparent 1px),
+    linear-gradient(to bottom, {grid_line} 1px, transparent 1px);
   background-size: 72px 72px;
   mask-image: radial-gradient(circle at 68% 50%, black 28%, transparent 82%);
   pointer-events: none;
@@ -751,7 +780,7 @@ def build_readme_banner_html(
   top: -120px;
   width: 820px;
   height: 820px;
-  background: radial-gradient(circle, rgba(248, 101, 75, 0.20) 0%, rgba(217, 195, 160, 0.07) 44%, transparent 72%);
+  background: {glow_bg};
   pointer-events: none;
   z-index: 1;
 }}
@@ -772,7 +801,7 @@ def build_readme_banner_html(
   width: 78px;
   height: 78px;
   border-radius: 18px;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+  box-shadow: {icon_shadow};
 }}
 .eyebrow {{
   font-size: 16px;
@@ -807,9 +836,9 @@ def build_readme_banner_html(
 .rb-pill {{
   padding: 9px 20px;
   border-radius: 999px;
-  background: rgba(239, 235, 228, 0.08);
-  border: 1px solid rgba(239, 235, 228, 0.18);
-  color: #EFEBE4;
+  background: {pill_bg};
+  border: 1px solid {pill_border};
+  color: {pill_ink};
   font-size: 16px;
   font-weight: 520;
   letter-spacing: 0.06em;
@@ -820,7 +849,7 @@ def build_readme_banner_html(
   border-radius: 34px;
   background: linear-gradient(150deg, #312C27 0%, #191715 100%);
   border: 1.5px solid rgba(239, 235, 228, 0.19);
-  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.60);
+  box-shadow: {phone_shadow};
 }}
 .rb-phone-1 {{
   left: 912px;
@@ -1011,9 +1040,14 @@ def main() -> None:
         build_preview_grid(phone_files, fg_png, preview_png)
         print(f"  ✓ {preview_png.relative_to(REPO_ROOT)}")
 
-        # 5. Optional GitHub README 3:1 Banner
-        if "readme_banner" in cfg:
-            rb_cfg = cfg["readme_banner"]
+        # 5. Optional GitHub README 3:1 Banner(s) (supports single `readme_banner` or `readme_banners` list)
+        banner_cfgs: list[dict[str, Any]] = []
+        if "readme_banners" in cfg:
+            banner_cfgs.extend(cfg["readme_banners"])
+        elif "readme_banner" in cfg:
+            banner_cfgs.append(cfg["readme_banner"])
+
+        for rb_cfg in banner_cfgs:
             rb_w = int(rb_cfg.get("width", 1800))
             rb_h = int(rb_cfg.get("height", 600))
             rb_uris = [get_screenshot_uri(s, "phone") for s in rb_cfg["slots"]]
