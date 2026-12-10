@@ -1,0 +1,71 @@
+{
+  "version": "v2.4.0",
+  "app_name": "TRMNL Buddy",
+  "app_icon": "project-resources/IconKitchen-Output/android/play_store_512.png",
+  "output_dir": "project-resources/google-play/generated/v2.4.0",
+  "crop": {
+    "phone": { "top": 0.047, "bottom": 0.020 }
+  },
+  "screenshots": {
+    "phone_dashboard": "project-resources/screenshots/v2.4.0-pixel-6pro/Screenshot_20251104_214052.png",
+    "phone_preview": "project-resources/screenshots/v2.4.0-pixel-6pro/Screenshot_20251104_214348.png",
+    "phone_battery_chart": "project-resources/screenshots/v2.4.0-pixel-6pro/Screenshot_20251104_214409.png",
+    "phone_blog_posts": "project-resources/screenshots/v2.4.0-pixel-6pro/Screenshot_20251104_214113.png",
+    "phone_device_catalog": "project-resources/screenshots/v2.4.0-pixel-6pro/Screenshot_20251104_214154.png",
+    "phone_settings": "project-resources/screenshots/v2.4.0-pixel-6pro/Screenshot_20251104_214134.png"
+  },
+  "phone_hero": {
+    "theme": "dark",
+    "eyebrow": "TRMNL BUDDY",
+    "headline": "Your TRMNL displays, right in your pocket.",
+    "subtitle": "Monitor battery health, WiFi strength, live screen previews & TRMNL news on the go.",
+    "right_eyebrow": "LIVE PREVIEW",
+    "right_headline": "Check every screen at a glance.",
+    "right_subtitle": "See current e-ink display content, refresh rates & hardware status in real time.",
+    "pills": ["DEVICES", "BATTERY", "WIDGET", "NEWS"],
+    "primary_slot": "phone_dashboard",
+    "secondary_slot": "phone_preview"
+  },
+  "phone_slides": [
+    {
+      "filename": "03_battery_health.png",
+      "theme": "paper",
+      "eyebrow": "BATTERY HEALTH",
+      "headline": "Track battery life over time.",
+      "subtitle": "Automatic weekly tracking, trajectory charts & smart low-battery alerts.",
+      "slot": "phone_battery_chart"
+    },
+    {
+      "filename": "04_content_hub.png",
+      "theme": "sage",
+      "eyebrow": "CONTENT HUB",
+      "headline": "Stay updated with TRMNL news.",
+      "subtitle": "Browse announcements & blog posts with unread tracking and favorites.",
+      "slot": "phone_blog_posts"
+    },
+    {
+      "filename": "05_device_catalog.png",
+      "theme": "sand",
+      "eyebrow": "DEVICE CATALOG",
+      "headline": "Explore supported e-ink hardware.",
+      "subtitle": "Compare specs across TRMNL, Kindle, Kobo, Seeed & BYOD displays.",
+      "slot": "phone_device_catalog"
+    },
+    {
+      "filename": "06_privacy_settings.png",
+      "theme": "clay",
+      "eyebrow": "PRIVACY & CONTROL",
+      "headline": "Built for privacy & customization.",
+      "subtitle": "Biometric dashboard lock, obfuscated IDs & granular alert thresholds.",
+      "slot": "phone_settings"
+    }
+  ],
+  "feature_graphic": {
+    "eyebrow": "COMPANION APP FOR TRMNL",
+    "title": "TRMNL Buddy",
+    "subtitle": "Monitor e-ink displays, track battery health & preview screens on the go.",
+    "pills": ["DEVICES", "BATTERY", "WIDGET"],
+    "primary_slot": "phone_dashboard",
+    "secondary_slot": "phone_battery_chart"
+  }
+}

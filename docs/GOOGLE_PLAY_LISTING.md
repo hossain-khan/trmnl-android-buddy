@@ -271,6 +271,20 @@ Everyone
 
 ---
 
+## Generated Marketing Assets (Reproducible Pipeline)
+
+Play Store phone screenshots (`1080×1920`, 6 slides including a 2-slide panoramic hero) and the Feature Graphic (`1024×500`) are generated reproducibly using the official `trmnl.com` visual design system (`lander_v2` palette, bundled `TRMNL Sans` variable font, and e-paper grain texture):
+
+- **Design Spec:** `scripts/play-store/DESIGN_SPEC.md`
+- **Generator Usage:** `scripts/play-store/README.md`
+- **Latest Generated Assets:** `project-resources/google-play/generated/v2.4.0/` (inspect `preview-grid.png` for an at-a-glance contact sheet)
+
+```bash
+python3 scripts/play-store/generate_listing_assets.py --config scripts/play-store/config.v2.4.0.json
+```
+
+---
+
 ## Screenshots Captions
 
 *Suggested captions for app screenshots*
