@@ -1,6 +1,6 @@
 # Google Play Store Asset Generator
 
-Reproducible pipeline for generating Google Play Store **Phone screenshots** (`1080×1920`) and the **Feature Graphic** (`1024×500`) for **TRMNL Buddy** (`ink.trmnl.android.buddy`).
+Reproducible pipeline for generating Google Play Store **Phone screenshots** (`1080×1920`), the **Feature Graphic** (`1024×500`), and the **3:1 GitHub README banner** (`1800×600`) for **TRMNL Buddy** (`ink.trmnl.android.buddy`).
 
 All typography, colors, and textures follow the official `trmnl.com` design system. See [DESIGN_SPEC.md](DESIGN_SPEC.md) for the full visual specification and brand tokens.
 

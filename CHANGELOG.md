@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - **Reproducible Google Play Store Asset Generator** (`scripts/play-store/`): Added a Python + Pillow + headless Chrome pipeline aligned with the official `trmnl.com` design system (`lander_v2` palette, bundled `TRMNL Sans` OFL 1.1 variable font, and e-paper grain texture) to generate 24-bit RGB Play Store phone screenshots (`1080×1920`, including a 2-slide panoramic hero), Feature Graphic (`1024×500`), and `preview-grid.png` contact sheet (`project-resources/google-play/generated/v2.4.0/`).
+- **GitHub README 3:1 Banner** (`project-resources/gh-banner/readme-banner.png`): Added reproducible `1800×600` (3:1) README hero banner generation to `scripts/play-store/generate_listing_assets.py` aligned with the `trmnl.com` visual design system and embedded it in `README.md`.
 
 ### Changed
 - Replaced fully qualified class names with explicit `import` statements across `api`, `app`, and `content` modules and formatted Kotlin sources with Kotlinter.
