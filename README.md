@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="project-resources/gh-banner/readme-banner.png" alt="TRMNL Buddy — Android companion app for TRMNL e-ink displays" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="project-resources/gh-banner/readme-banner-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="project-resources/gh-banner/readme-banner-light.png" />
+    <img src="project-resources/gh-banner/readme-banner-light.png" alt="TRMNL Buddy — Android companion app for TRMNL e-ink displays" width="100%" />
+  </picture>
 </p>
 
 [![Android CI](https://github.com/hossain-khan/trmnl-android-buddy/actions/workflows/android.yml/badge.svg)](https://github.com/hossain-khan/trmnl-android-buddy/actions/workflows/android.yml) [![codecov](https://codecov.io/gh/hossain-khan/trmnl-android-buddy/graph/badge.svg?token=K626D2JYAR)](https://codecov.io/gh/hossain-khan/trmnl-android-buddy)  [![](https://playbadges.pavi2410.com/badge/downloads?id=ink.trmnl.android.buddy&pretty)](https://play.google.com/store/apps/details?id=ink.trmnl.android.buddy&pcampaignid=web_share)

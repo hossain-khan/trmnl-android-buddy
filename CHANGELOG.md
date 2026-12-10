@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - **Reproducible Google Play Store Asset Generator** (`scripts/play-store/`): Added a Python + Pillow + headless Chrome pipeline aligned with the official `trmnl.com` design system (`lander_v2` palette, bundled `TRMNL Sans` OFL 1.1 variable font, and e-paper grain texture) to generate 24-bit RGB Play Store phone screenshots (`1080×1920`, including a 2-slide panoramic hero), Feature Graphic (`1024×500`), and `preview-grid.png` contact sheet (`project-resources/google-play/generated/v2.4.0/`).
-- **GitHub README 3:1 Banner** (`project-resources/gh-banner/readme-banner.png`): Added reproducible `1800×600` (3:1) README hero banner generation to `scripts/play-store/generate_listing_assets.py` aligned with the `trmnl.com` visual design system and embedded it in `README.md`.
+- **GitHub README 3:1 Banners (Light & Dark)** (`project-resources/gh-banner/readme-banner-light.png`, `readme-banner-dark.png`): Added theme-aware `1800×600` (3:1) README hero banner generation to `scripts/play-store/generate_listing_assets.py` aligned with the `trmnl.com` visual design system and embedded them in `README.md` with `<picture>` `prefers-color-scheme` support.
 
 ### Changed
 - Synced `CLAUDE.md`, `AGENTS.md` (`.github/copilot-instructions.md`), `README.md`, and `docs/GOOGLE_PLAY_LISTING.md` with `v2.21.0` features and current dependency versions (`Metro 1.6.0`, `Kotlin 2.4.21`, `Circuit 0.39.0`, `AGP 9.5.1`).
